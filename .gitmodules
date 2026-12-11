@@ -1,0 +1,3 @@
+[submodule "smallvm"]
+	path = smallvm
+	url = https://bitbucket.org/john_maloney/smallvm.git

@@ -1,0 +1,6 @@
+.venv/
+.pio/
+dist/
+hosting/dist/
+*.pyc
+.DS_Store
