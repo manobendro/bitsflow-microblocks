@@ -4,3 +4,4 @@ dist/
 hosting/dist/
 *.pyc
 .DS_Store
+build-*.log
