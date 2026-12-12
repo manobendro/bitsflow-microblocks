@@ -1,3 +1,4 @@
 [submodule "smallvm"]
 	path = smallvm
-	url = https://bitbucket.org/john_maloney/smallvm.git
+	url = https://github.com/manobendro/bitsflow-smallvm.git
+	branch = bitsflow
