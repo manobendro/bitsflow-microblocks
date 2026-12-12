@@ -40,6 +40,9 @@ cp -RL "$ROOT/smallvm/chromeApp/webapp/." "$DIST/"
 cp "$DIST/microblocks.html" "$DIST/index.html"
 cp "$ROOT/hosting/_headers" "$DIST/_headers"
 
+# 5. Bundle modified MPL-2.0 source files alongside the hosted IDE
+"$ROOT/hosting/build-mpl-source.sh" "$DIST/bitsflow-microblocks-mpl-source.zip"
+
 echo "Done! Output size:"
 du -sh "$DIST"
 ls -lh "$DIST/gp_wasm."* "$DIST/boardie/run_boardie."*

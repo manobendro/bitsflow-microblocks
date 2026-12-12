@@ -1,0 +1,63 @@
+name: Build, Test, and Deploy BitsFlow MicroBlocks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (with private smallvm submodule)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+          token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PlatformIO & esptool
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip platformio esptool
+
+      - name: Build BitsFlow firmware (n8r8, n16r8, sim)
+        run: ./firmware/build.sh all
+
+      - name: Install espressif/esp-emulator and run hardware-in-the-loop tests
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/espressif/esp-emulator/main/install.sh | sh
+          export PATH="$HOME/.local/bin:$HOME/.esp-emu/bin:$PATH"
+          python3 sim/test_bitsflow.py
+
+      - name: Set up Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+
+      - name: Build Web IDE, BitsFlow SVG simulator, and MPL-2.0 source bundle
+        run: |
+          git -C smallvm fetch origin dev:dev || true
+          ./hosting/build-webapp.sh
+
+      - name: Upload firmware & webapp artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitsflow-microblocks-dist
+          path: |
+            dist/vm_bitsflow_n8r8_all.bin
+            dist/vm_bitsflow_n16r8_all.bin
+            hosting/dist/bitsflow-microblocks-mpl-source.zip
+
+      - name: Deploy to Cloudflare Pages
+        if: github.ref == 'refs/heads/main' && secrets.CLOUDFLARE_API_TOKEN != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy hosting/dist --project-name=bitsflow-microblocks
