@@ -1,0 +1,15 @@
+/*.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=86400
+
+/index.html
+  Cache-Control: no-cache
+
+/microblocks.html
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache
+
+/boardie/boardie.html
+  Cache-Control: no-cache
