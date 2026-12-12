@@ -32,12 +32,14 @@ build_target() {
 case "${1:-all}" in
     n8r8)  build_target bitsflow-n8r8 8MB ;;
     n16r8) build_target bitsflow-n16r8 16MB ;;
+    sim)   build_target bitsflow-sim 8MB ;;
     all)
         build_target bitsflow-n8r8 8MB
         build_target bitsflow-n16r8 16MB
+        build_target bitsflow-sim 8MB
         ;;
     *)
-        echo "Usage: $0 [n8r8|n16r8|all]" >&2
+        echo "Usage: $0 [n8r8|n16r8|sim|all]" >&2
         exit 1
         ;;
 esac
