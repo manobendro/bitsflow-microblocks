@@ -8,8 +8,11 @@
 /microblocks.html
   Cache-Control: no-cache
 
-/sw.js
+/*.js
   Cache-Control: no-cache
 
-/boardie/boardie.html
+/styles/*
+  Cache-Control: no-cache
+
+/boardie/*
   Cache-Control: no-cache
